@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🔑</div>
+        <h1>Password Generator</h1>
+      </div>
+      <p class="subtitle">Buat password yang kuat, unik, dan aman dalam hitungan detik</p>
+    </header>
+
+    <!-- Password Result -->
+    <section class="result-section">
+      <div class="password-box" id="passwordBox">
+        <span class="password-text" id="passwordText">Klik Generate untuk membuat password</span>
+        <div class="password-actions">
+          <button class="icon-btn" id="refreshBtn" title="Generate ulang">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+          <button class="icon-btn copy-btn" id="copyBtn" title="Salin password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="strength-row">
+        <div class="strength-bar">
+          <div class="strength-segment" data-level="1"></div>
+          <div class="strength-segment" data-level="2"></div>
+          <div class="strength-segment" data-level="3"></div>
+          <div class="strength-segment" data-level="4"></div>
+        </div>
+        <span class="strength-text" id="strengthText">—</span>
+      </div>
+    </section>
+
+    <!-- Options -->
+    <section class="options-section">
+      <div class="option-group">
+        <div class="option-header">
+          <label>Panjang Password</label>
+          <span class="length-badge" id="lengthBadge">16</span>
+        </div>
+        <input type="range" id="lengthRange" min="6" max="64" value="16" />
+        <div class="range-labels">
+          <span>6</span>
+          <span>64</span>
+        </div>
+      </div>
+
+      <div class="checkbox-grid">
+        <label class="check-item">
+          <input type="checkbox" id="uppercase" checked />
+          <span class="checkmark"></span>
+          <span class="check-label">Huruf Besar</span>
+          <span class="check-hint">A-Z</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="lowercase" checked />
+          <span class="checkmark"></span>
+          <span class="check-label">Huruf Kecil</span>
+          <span class="check-hint">a-z</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="numbers" checked />
+          <span class="checkmark"></span>
+          <span class="check-label">Angka</span>
+          <span class="check-hint">0-9</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="symbols" checked />
+          <span class="checkmark"></span>
+          <span class="check-label">Simbol</span>
+          <span class="check-hint">!@#$%</span>
+        </label>
+      </div>
+
+      <label class="check-item full">
+        <input type="checkbox" id="excludeSimilar" />
+        <span class="checkmark"></span>
+        <span class="check-label">Hindari karakter mirip</span>
+        <span class="check-hint">i, l, 1, L, o, 0, O</span>
+      </label>
+    </section>
+
+    <!-- Generate Button -->
+    <button class="btn-generate" id="generateBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      Generate Password
+    </button>
+
+    <!-- History -->
+    <section class="history-section">
+      <div class="history-header">
+        <h2>Riwayat</h2>
+        <button class="btn-text" id="clearHistory">Hapus semua</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="history-empty" id="historyEmpty">Belum ada password yang di-generate</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Password dibuat secara lokal di browser-mu. Tidak ada data yang dikirim ke server.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Password disalin!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
